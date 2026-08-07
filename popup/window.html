@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google" content="notranslate">
+  <title>LinkedIn Data Scraper</title>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="window.css">
+</head>
+<body>
+  <header class="head">
+    <span class="logo" aria-hidden="true">in</span>
+    <h1>LinkedIn Data Scraper</h1>
+    <span id="pageLabel" class="page-label">–</span>
+    <button id="helpBtn" class="btn help-btn" type="button" title="Help and feedback">Help / Feedback</button>
+  </header>
+
+  <div id="offSite" class="offsite" hidden>
+    <p class="offsite__text">This tab is not a LinkedIn page.</p>
+    <div class="btn-row">
+      <button id="openLinkedInBtn" class="btn btn--primary">Open LinkedIn</button>
+      <button id="reloadTabBtn" class="btn">Reload tab</button>
+    </div>
+  </div>
+
+  <div id="mainUi" class="ui" hidden>
+    <p id="error" class="error" hidden></p>
+
+    <section class="deck" aria-label="Scrape mode">
+      <div class="modes" id="modeList"></div>
+    </section>
+
+    <section class="deck" aria-label="Options">
+      <label class="check">
+        <input type="checkbox" id="autoScroll" checked>
+        <span>Auto-scroll / go to next page</span>
+      </label>
+      <div class="row">
+        <label class="field" id="variantWrap" hidden>
+          <span class="field__label">Variant</span>
+          <select id="variant"></select>
+        </label>
+        <label class="field">
+          <span class="field__label">Delay (sec)</span>
+          <input type="number" id="delay" min="1" step="1" value="10">
+        </label>
+        <label class="field">
+          <span class="field__label">Max rows (0 = unlimited)</span>
+          <input type="number" id="limit" min="0" step="10" value="0">
+        </label>
+        <button id="startBtn" class="btn btn--primary btn--start">Start scraping</button>
+      </div>
+    </section>
+
+    <section class="status" aria-label="Progress">
+      <div class="bar"><div id="progressFill"></div></div>
+      <span id="countText" class="count">Ready</span>
+    </section>
+
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table id="dataTable">
+          <thead id="headRow"></thead>
+          <tbody id="bodyRows"></tbody>
+        </table>
+        <p id="tableEmpty" class="table-empty">Scraped rows will appear here.</p>
+      </div>
+    </div>
+
+    <div class="export">
+      <button id="downloadBtn" class="btn" disabled>Download CSV</button>
+      <button id="copyBtn" class="btn" disabled>Copy CSV</button>
+      <button id="xlsxBtn" class="btn" disabled>Copy XLSX</button>
+      <button id="clearBtn" class="btn btn--danger" disabled>Clear</button>
+    </div>
+
+    <div class="notice">
+      <p id="hint" class="hint"></p>
+    </div>
+  </div>
+
+  <div id="helpModal" class="modal" hidden>
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button id="helpClose" class="modal__close" type="button" aria-label="Close help">&#10005;</button>
+      <h2 id="helpTitle">Help &amp; Feedback</h2>
+
+      <section class="modal__section" aria-label="Quick guide">
+        <h3>Quick guide</h3>
+        <ul>
+          <li>The best mode for the current page is selected automatically; you can pick any other mode from the list.</li>
+          <li>Auto-scroll keeps loading results until nothing new appears, then moves to the next page (search results). Stop anytime — rows scraped so far are kept.</li>
+          <li>Jobs search needs the Delay set to at least 10 sec so the details pane loads between card clicks; Start is blocked until it is.</li>
+          <li>Max rows: 0 means unlimited.</li>
+          <li>Export: Download CSV (opens in Excel), Copy CSV, or Copy XLSX (pastes a real spreadsheet).</li>
+        </ul>
+      </section>
+
+      <section class="modal__section" aria-label="Feedback">
+        <h3>Feedback</h3>
+        <p>Found a bug or missing a mode? Report it with: the mode you were using, the page URL, and what you expected to happen. If the table already had rows when it failed, leave them in and mention the count.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="../lib/csv.js"></script>
+  <script src="window.js"></script>
+</body>
+</html>

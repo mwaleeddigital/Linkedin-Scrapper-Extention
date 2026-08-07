@@ -1,0 +1,12 @@
+{
+  "name": "linkedin-scraper",
+  "version": "1.0.0",
+  "description": "Browser extension (Chrome / Edge, Manifest V3) that scrapes LinkedIn pages. No build step, no dependencies. Works like Instant Data Scraper but purpose-built for LinkedIn.",
+  "main": "background.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
